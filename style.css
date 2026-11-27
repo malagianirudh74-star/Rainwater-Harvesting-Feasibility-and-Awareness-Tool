@@ -1,0 +1,110 @@
+/* Apply styles to the whole webpage */
+body
+{
+    font-family: Arial, sans-serif;
+
+    /* Light blue background represents water */
+    background-color: #dff6ff;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Main content box */
+.container
+{
+    width: 70%;
+
+    margin: auto;
+
+    margin-top: 100px;
+
+    text-align: center;
+
+    background-color: white;
+
+    padding: 40px;
+
+    border-radius: 15px;
+
+    box-shadow: 0px 0px 10px gray;
+}
+
+
+/* Main heading */
+h1
+{
+    color: darkblue;
+}
+
+
+/* Paragraph text */
+p
+{
+    font-size: 20px;
+}
+
+
+/* Button styling */
+button
+{
+    background-color: green;
+
+    color: white;
+
+    padding: 15px 25px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+
+/* Change color when mouse is over button */
+button:hover
+{
+    background-color: darkgreen;
+}
+
+/* Center the message card on the screen. */
+.message-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Style the confirmation card. */
+.message-card {
+    background-color: white;
+    width: 400px;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Style the main heading. */
+.message-card h1 {
+    color: #174a70;
+    font-size: 28px;
+}
+
+/* Style the selected city. */
+.message-card h2 {
+    color: #16804a;
+    font-size: 26px;
+}
+
+/* Style the paragraphs. */
+.message-card p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+}
