@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Defines the character encoding. -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rainwater Harvesting Feasibility</title>
+
+    <style>
+
+        /* General page styling. */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 30px 15px;
+            color: #333;
+        }
+
+        /* Main content container. */
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* White rectangular sections. */
+        .section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+        }
+
+        /* Main heading. */
+        h1 {
+            text-align: center;
+            color: #075985;
+        }
+
+        h2 {
+            color: #075985;
+            margin-bottom: 15px;
+        }
+
+        /* Information paragraphs. */
+        p {
+            line-height: 1.7;
+        }
+
+        /* Calculation information. */
+        .information {
+            background-color: #e0f2fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        /* Input field. */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 18px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        /* Buttons. */
+        button {
+            background-color: #0284c7;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0369a1;
+        }
+
+        /* Result information. */
+        .result-box {
+            background-color: #e0f2fe;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        /* Error message. */
+        .error {
+            color: #b91c1c;
+            background-color: #fee2e2;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        /* Navigation buttons. */
+        .navigation {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            margin: 8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Rainwater Harvesting Feasibility</h1>
+
+        <p style="text-align:center;">
+            Evaluate the potential contribution of rooftop
+            rainwater harvesting towards your water requirement.
+        </p>
+
+
+        <!-- ===================================== -->
+        <!-- SECTION 1: CALCULATION SUMMARY         -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2>1. Calculation Summary</h2>
+
+            {% if calculation %}
+
+                <div class="information">
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ calculation.city }}, {{ calculation.state }}
+                    </p>
+
+                    <p>
+                        <strong>Average Annual Rainfall:</strong>
+                        {{ "%.2f"|format(calculation.rainfall) }} mm
+                    </p>
+
+                    <p>
+                        <strong>Roof Area:</strong>
+                        {{ "%.2f"|format(calculation.roof_area) }} m²
+                    </p>
+
+                    <p>
+                        <strong>Roof Material:</strong>
+                        {{ calculation.roof_type|title }}
+                    </p>
+
+                    <p>
+                        <strong>Runoff Coefficient:</strong>
+                        {{ calculation.runoff_coefficient }}
+                    </p>
+
+                    <p>
+                        <strong>Estimated Annual Rainwater Potential:</strong>
+                        {{ "%.2f"|format(calculation.potential) }} litres
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p class="error">
+                    No previous calculation was found.
+                    Please calculate your rainwater collection potential first.
+                </p>
+
+                <a href="{{ url_for('calculator') }}">
+                    <button type="button">
+                        Calculate Potential
+                    </button>
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        {% if calculation %}
+
+        <!-- ===================================== -->
+        <!-- SECTION 2: USER WATER REQUIREMENT      -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2>2. Enter Daily Water Requirement</h2>
+
+            <p>
+                Enter the estimated total amount of water required
+                per day for your household or building.
+            </p>
+
+            <form action="{{ url_for('assess_feasibility') }}" method="POST">
+
+                <label for="daily_demand">
+                    <strong>Daily Water Requirement (Litres):</strong>
+                </label>
+
+                <input
+                    type="number"
+                    id="daily_demand"
+                    name="daily_demand"
+                    min="0.01"
+                    step="any"
+                    placeholder="Example: 500"
+                    required
+                >
+
+                <button type="submit">
+                    Assess Feasibility
+                </button>
+
+            </form>
+
+            {% if error %}
+
+                <p class="error">
+                    {{ error }}
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- ===================================== -->
+        <!-- SECTION 3: FEASIBILITY RESULTS         -->
+        <!-- ===================================== -->
+
+        {% if result %}
+
+        <div class="section">
+
+            <h2>3. Feasibility Assessment Results</h2>
+
+            <div class="result-box">
+
+                <p>
+                    <strong>Estimated Average Daily Rainwater Potential:</strong>
+                    {{ "%.2f"|format(result.daily_potential) }} litres
+                </p>
+
+                <p>
+                    <strong>Estimated Annual Rainwater Potential:</strong>
+                    {{ "%.2f"|format(result.annual_potential) }} litres
+                </p>
+
+                <p>
+                    <strong>Daily Water Requirement:</strong>
+                    {{ "%.2f"|format(result.daily_demand) }} litres
+                </p>
+
+                <p>
+                    <strong>Annual Water Requirement:</strong>
+                    {{ "%.2f"|format(result.annual_demand) }} litres
+                </p>
+
+                <p>
+                    <strong>Potential Demand Coverage:</strong>
+                    {{ "%.2f"|format(result.coverage) }}%
+                </p>
+
+            </div>
+
+
+            <h3>Assessment</h3>
+
+            <p>
+                {{ result.assessment }}
+            </p>
+
+
+            <h3>Recommendation</h3>
+
+            <p>
+                {{ result.recommendation }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- ===================================== -->
+        <!-- SECTION 4: ENGINEERING CONSIDERATIONS  -->
+        <!-- ===================================== -->
+
+        <div class="section">
+
+            <h2>4. Important Considerations</h2>
+
+            <p>
+                The feasibility assessment compares estimated annual
+                rainwater collection potential with annual water demand.
+            </p>
+
+            <p>
+                The actual quantity of usable rainwater may be lower
+                because of first-flush diversion, filtration losses,
+                evaporation, leakage and overflow.
+            </p>
+
+            <p>
+                Rainfall is not distributed equally throughout the year.
+                Therefore, storage capacity and seasonal water availability
+                must be considered before installing a rainwater harvesting system.
+            </p>
+
+            <p>
+                The results are preliminary estimates and do not replace
+                a detailed site-specific engineering assessment.
+            </p>
+
+            <p>
+                <strong>Rainfall data source:</strong>
+                Open-Meteo Historical Weather API (ERA5 reanalysis data),
+                covering 2016–2025.
+            </p>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- NAVIGATION BUTTONS                     -->
+        <!-- ===================================== -->
+
+        <div class="navigation">
+
+            <a href="{{ url_for('home') }}">
+                <button type="button">
+                    Go to Home
+                </button>
+            </a>
+
+            <a href="{{ url_for('calculator') }}">
+                <button type="button">
+                    Calculate Again
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
