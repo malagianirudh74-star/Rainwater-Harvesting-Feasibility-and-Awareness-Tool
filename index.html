@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Defines the character encoding. -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rainwater Harvesting</title>
+
+    <!-- Connects the external CSS file. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* Creates spacing between the four sections. */
+        .home-section {
+            margin-bottom: 30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===================================== -->
+    <!-- SECTION 1: CALCULATE POTENTIAL         -->
+    <!-- ===================================== -->
+
+    <div class="container home-section">
+
+        <h1>Rainwater Harvesting Feasibility & Awareness Tool</h1>
+
+        <p>
+            Estimate the amount of rainwater that can be collected
+            from your rooftop using historical rainfall information.
+        </p>
+
+        <!-- Navigates to the rainfall calculator. -->
+        <a href="{{ url_for('calculator') }}">
+
+            <button type="button">
+                Calculate Potential
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- SECTION 2: DISPLAY FEASIBILITY         -->
+    <!-- ===================================== -->
+
+    <div class="container home-section">
+
+        <h1>Display Feasibility</h1>
+
+        <p>
+            Compare your estimated rainwater collection potential
+            with your daily water requirement.
+        </p>
+
+        <!-- Navigates to the Feasibility page. -->
+        <a href="{{ url_for('feasibility') }}">
+
+            <button type="button">
+                Check Feasibility
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- SECTION 3: STORAGE TANK CALCULATOR     -->
+    <!-- ===================================== -->
+
+    <div class="container home-section">
+
+        <h1>Storage Tank Calculator</h1>
+
+        <p>
+            Estimate the required storage tank capacity based
+            on your daily water requirement and the number
+            of days for which water needs to be stored.
+        </p>
+
+        <!-- Navigates to the Storage Tank Calculator. -->
+        <a href="{{ url_for('storage_tank') }}">
+
+            <button type="button">
+                Calculate Tank Capacity
+            </button>
+
+        </a>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- SECTION 4: AWARENESS                   -->
+    <!-- ===================================== -->
+
+    <div class="container home-section">
+
+        <h1>Rainwater Harvesting Awareness</h1>
+
+        <p>
+            Learn about the importance, working principles,
+            benefits and maintenance of rainwater harvesting systems.
+        </p>
+
+        <!-- Navigates to the Awareness page. -->
+        <a href="{{ url_for('awareness') }}">
+
+            <button type="button">
+                Explore Awareness
+            </button>
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>
