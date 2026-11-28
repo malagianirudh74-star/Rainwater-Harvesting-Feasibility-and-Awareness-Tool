@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter Location</title>
+
+    <!-- Connect this page to our existing CSS file. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Enter Your Location</h1>
+
+        <p>Enter your city to calculate the average annual rainfall.</p>
+
+        <!-- The form will send the entered city to Flask. -->
+        <!-- Send the entered city name to Flask using POST. -->
+        <form method="POST" action="{{ url_for('get_rainfall') }}">
+            
+            <label for="city">City Name:</label>
+
+            <input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="Enter your city"
+                required
+            >
+
+            <button type="submit">Calculate Rainfall</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
