@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!--
+    This tells the browser to use UTF-8 character encoding.
+    It helps the browser display text correctly.
+    -->
+    <meta charset="UTF-8">
+
+    <!--
+    This makes our webpage responsive on different screen sizes.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Text displayed on the browser tab. -->
+    <title>Rainwater Potential Result</title>
+
+    <!-- Connect our CSS file to this page. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Main heading of the result page. -->
+        <h1>Rainwater Harvesting Result</h1>
+
+        <!-- Display the location selected by the user. -->
+        <p>
+            <strong>Selected Location:</strong>
+            {{ city }}
+        </p>
+
+        <!-- Display the roof area entered by the user. -->
+        <p>
+            <strong>Roof Area:</strong>
+            {{ roof_area }} square metres
+        </p>
+
+        <!-- Display the automatically fetched annual rainfall. -->
+        <p>
+            <strong>Annual Rainfall:</strong>
+            {{ rainfall }} mm
+        </p>
+
+        <!-- Display the selected roof material. -->
+        <p>
+            <strong>Roof Material:</strong>
+
+            {% if roof_type == "concrete" %}
+                Concrete Roof
+            {% elif roof_type == "metal" %}
+                Metal Roof
+            {% elif roof_type == "tiled" %}
+                Tiled Roof
+            {% endif %}
+
+        </p>
+
+        <!-- Display the runoff coefficient used in the calculation. -->
+        <p>
+            <strong>Runoff Coefficient:</strong>
+            {{ runoff_coefficient }}
+        </p>
+
+        <hr>
+
+        <!-- Heading for our calculated result. -->
+        <h2>Estimated Rainwater Collection</h2>
+
+        <!--
+        Display the value calculated by Python.
+
+        "%.2f" means we want to display the number
+        with two digits after the decimal point.
+        -->
+        <h1>{{ "%.2f"|format(potential) }} litres/year</h1>
+
+        <!-- Explain what the result means. -->
+        <p>
+            This is the estimated amount of rainwater
+            that can potentially be collected from the
+            rooftop in one year.
+        </p>
+
+        <hr>
+
+        <!-- Explain the mathematical formula used. -->
+        <h3>Calculation Formula</h3>
+
+        <p>
+            Rainwater Potential =
+            Roof Area × Annual Rainfall × Runoff Coefficient
+        </p>
+
+        <br>
+
+        <!--
+        This button takes the user back to the calculator
+        to perform another rainwater potential calculation.
+        -->
+        <a href="{{ url_for('calculator') }}">
+            <button type="button">Calculate Again</button>
+        </a>
+
+        <br><br>
+
+        <!--
+        This button takes the user back to the main home page.
+        From there, the user can access the other project components.
+        -->
+        <a href="{{ url_for('home') }}">
+            <button type="button">Go Back to Home</button>
+        </a>
+
+    </div>
+
+</body>
+
+</html>
